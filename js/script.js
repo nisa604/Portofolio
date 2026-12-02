@@ -2,28 +2,28 @@
 const T = t => `<span class="todo">${t}</span>`;
 const experience = [
  {role:"Quality Control", co:"PT Neural Technologies Indonesia, Jakarta", date:"Jul 2025 – Present", points:[
-  `Perform quality control across multiple Telco projects, executing 350+ test cases to ensure product quality before release.`,
-  `Prepared SIT, UT, and UAT documents, test scenarios, test cases, and bug reports.`,
-  `Reported and tracked 20 defects in a spreadsheet-based tracker and followed up with the development team until all were resolved before UAT began.`,
-  `Supported the UAT phase with test documentation.`]},
+  "Perform quality control across multiple Telco projects, executing 350+ test cases to ensure product quality before release.",
+  "Prepared SIT, UT, and UAT documents, test scenarios, test cases, and bug reports.",
+  "Reported and tracked 20 defects in a spreadsheet-based tracker and followed up with the development team until all were resolved before UAT began.",
+  "Supported the UAT phase with test documentation."]},
  {role:"Software Tester", co:"PT Neural Technologies Indonesia, Jakarta", date:"Oct 2023 – Jul 2025", points:[
-  `Designed and executed 300+ black box test cases (manual testing) for project academic in an Agile environment, achieving a ~90% pass rate.`,
-  `Documented and tracked 20 defects in a structured bug-tracking spreadsheet (severity, reproduction steps, status), then verified fixes until all reported failures were resolved.`,
-  `Prepared test documentation, including test cases, test execution reports, and user acceptance testing.`,
-  `Collaborated with developers and stakeholders to clarify requirements and confirm bug fixes.`]},
+  "Designed and executed 300+ black box test cases (manual testing) in an Agile environment, achieving a ~90% pass rate.",
+  "Documented and tracked 20 defects in a structured bug-tracking spreadsheet (severity, reproduction steps, status), then verified fixes until all reported failures were resolved.",
+  "Prepared test documentation, including test cases, test execution reports and user accepted test.",
+  "Collaborated with developers and stakeholders to clarify requirements and confirm bug fixes."]},
  {role:"Odoo Developer Intern", co:"PT Neural Technologies Indonesia", date:"Jun 2023 – Sep 2023", points:[
-  "Developed and customized Odoo-based ERP modules, implemented new features, and debugged issues to match user needs and business processes."]},
+  "Conduct an internship as an Odoo Developer by developing and customizing Odoo-based ERP modules. Implement new features, perform debugging, and ensure the system operates in accordance with user needs and the company’s business processes."]},
  {role:"Mobile App Developer Virtual Intern", co:"Mandiri x Rakamin Academy", date:"Sep 2023", points:[
-  "Completed a project-based virtual internship, working from design and feature implementation to app testing."]},
+  "Participated in the Project-Based Virtual Internship program as a Mobile App Developer, organized by Mandiri in collaboration with Rakamin Academy.",
+  "Worked on project-based mobile app development, from design and feature implementation to app testing tailored to user needs."]},
  {role:"ISO Document Intern", co:"PT Arkananta Nityasa Indonesia", date:"Dec 2022", points:[
   "Prepared, managed, and maintained ISO documents with proper version control and compliance to standards.",
   "Supported internal and external audit preparation and coordinated with cross-functional teams."]}
 ];
 const skills = {
  "Testing":["Manual Testing","Test Case Design","UAT Documentation","Bug Tracking","Regression Testing","Agile"],
- "Automation":["Katalon","Selenium","Playwright","Cypress"],
- "API & Performance":["Postman","JMeter"],
- "Tools":["Spreadsheet-based bug tracking","Microsoft Excel","Microsoft Word"]
+ "Automation Tools":["Katalon","Selenium","Postman","JMeter","Cypress"],
+ "Software":["Microsoft Excel","Microsoft Word","Jira"]
 };
 // Each project opens a detail pop-up when clicked.
 // scope = overview, tools = list, did = what you did, results = outcomes,
@@ -70,9 +70,10 @@ const projects = [
   images:[], links:[{label:"Financial Report", url:"https://nisa604.github.io/Keuangan/"}], docs:[]}
 ];
 const education = [
- {t:"Universitas Bina Nusantara", s:"Bachelor of Computer Science", d:"Nov 2024 – Present", n:"Final project (in progress): Hybrid Recommendation System and Natural Language Processing in the “Smart Recipe” Progressive Web App"},
- {t:"Politeknik Negeri Bandung", s:"Diploma in Computer Science · GPA 3.32 / 4.00", d:"Aug 2021 – Aug 2024", n:"Final project: Web-Based RT/RW Net Voucher Sales Application Using Value-Based Segmentation as a Marketing Strategy"},
- {t:"Software Quality Assurance", s:"Certification · Arutala Lab", d:"Oct 2024 – Oct 2027"}
+ {t:"Universitas Bina Nusantara – Jakarta", s:"Bachelor of Computer Science, GPA: 3.73 out of 4.00", d:"Nov 2024 – Present", n:"Final Project: Implementasi Hybrid Recommendation System Dan Natural Language Processing Pada Progressive Web App 'Smart Recipe'"},
+ {t:"Politeknik Negeri Bandung – Bandung", s:"Diploma in Computer Science, GPA: 3.32 out of 4.00", d:"Aug 2021 – Aug 2024", n:"Final Project: Pengembangan Aplikasi Penjualan Voucher RT/RW Net Menggunakan Value Based Segmentation Sebagai Strategi Pemasaran Berbasis Web"},
+ {t:"Software Quality Assurance", s:"Arutala Lab · Certification", d:"", link:"images/Pelatihan/ArutalaLab_Nurul Anisah.pdf"},
+ {t:"ISTQB Foundation Level (CTFL)", s:"Udemy · Certification", d:"", link:"images/Pelatihan/Udemy-ISTQB.jpg"}
 ];
 // ===== Rendering =====
 const $ = id => document.getElementById(id);
@@ -96,7 +97,7 @@ function openProject(i){
 $("proj").addEventListener("click", e=>{const c=e.target.closest(".project"); if(c) openProject(+c.dataset.i)});
 $("proj").addEventListener("keydown", e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("project")){e.preventDefault();openProject(+e.target.dataset.i)}});
 modal.addEventListener("click", e=>{if(e.target===modal||e.target.classList.contains("close")) modal.close()});
-$("edu").innerHTML = education.map(e=>`<div class="item"><div class="top"><div><h3>${e.t}</h3><div class="co">${e.s}</div></div><div class="date">${e.d}</div></div>${e.n?`<p class="co" style="margin:8px 0 0">${e.n}</p>`:""}</div>`).join("");
+$("edu").innerHTML = education.map(e=>`<div class="item"><div class="top"><div><h3>${e.t}</h3><div class="co">${e.s}</div></div><div class="date">${e.d}</div></div>${e.n?`<p class="co" style="margin:8px 0 0">${e.n}</p>`:""}${e.link?`<p style="margin:8px 0 0"><a href="${encodeURI(e.link)}" target="_blank" rel="noopener">View certificate ↗</a></p>`:""}</div>`).join("");
 $("yr").textContent = new Date().getFullYear();
 $("menu").onclick = () => $("links").classList.toggle("open");
 $("links").onclick = () => $("links").classList.remove("open");
