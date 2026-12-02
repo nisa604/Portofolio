@@ -34,19 +34,24 @@ const skills = {
 // Only share documents made from public apps (e.g. SauceDemo) – never company or client documents.
 const projects = [
  {name:"SauceDemo", type:"Automation", role:"QA Automation (Personal project)",
-  desc:"Automated end-to-end tests for the SauceDemo demo e-commerce site.",
-  scope:`SauceDemo is a public demo e-commerce website. I built automated tests covering ${T("flows, e.g. login, cart, checkout")}.`,
-  tools:[T("Tool(s) you used, e.g. Selenium / Playwright / Cypress")],
-  did:[`Automated ${T("number")} test scenarios for ${T("flows")}.`, T("e.g. structure of the framework, reports, or CI setup")],
-  results:[T("e.g. regression suite runs in X minutes instead of Y manually")],
-  images:[], links:[], docs:[]},
+  desc:"Cypress end-to-end test suite for the SauceDemo e-commerce site, automating 49 of 57 manual test cases and traceable to the manual test workbook.",
+  scope:"SauceDemo is a public demo e-commerce website. I automated its manual test cases with Cypress and JavaScript, covering login, product listing, sorting, product detail, cart, checkout, and the menu and footer. Each test title starts with its manual test case ID (e.g. TC-017), so every automated test can be traced back to the requirements traceability matrix.",
+  tools:["Cypress","JavaScript","Node.js / npm","Git & GitHub"],
+  did:[
+   "Automated 49 of 57 manual test cases (about 86%) across 5 spec files: login, inventory, cart, checkout, and menu.",
+   "Built reusable custom commands (e.g. cy.login, cy.addToCart) and fixtures for product and checkout data to keep the tests clean and maintainable.",
+   "Decided which cases to keep manual, such as ones with unclear requirements, responsive, compatibility and performance checks, and the intentionally faulty problem_user account, and documented the reasons.",
+   "Kept credentials out of the repository with a gitignored environment file, and wrote a README with setup and run instructions."],
+  results:[
+   "49 automated test cases, each linked to its manual test case ID."],
+  images:[], links:[{label:"Code", url:"https://github.com/nisa604/saucedemo-cypress"}], docs:[]},
   {name:"SauceDemo", type:"Manual", role:"QA Tester (Personal project)",
   desc:"A full manual testing package for the SauceDemo demo e-commerce site: requirements, test cases, and defect log.",
   scope:"Manual testing of the public SauceDemo e-commerce website, covering login and authentication, product listing, sorting, shopping cart, checkout, and order completion.",
-  tools:["Spreadsheet-based QA template", T("Add only if used: browser DevTools")],
+  tools:["Spreadsheet", "Microsoft Excel", "Microsoft Word"],
   did:[
    "Documented the project overview, requirements, and risk register for the application.",
-   `Wrote ${T("number")} test scenarios and ${T("number")} test cases, mapped to requirements in a traceability matrix (RTM).`,
+   `Wrote 27 test scenarios and 57 test cases, mapped to requirements in a traceability matrix (RTM).`,
    `Executed the tests and logged ${T("number")} defects with severity, steps to reproduce, and status.`,
    "Prepared test data and a test summary report."],
   results:[T("Copy from your Test Summary sheet, e.g. X% of test cases passed, Y defects found")],
